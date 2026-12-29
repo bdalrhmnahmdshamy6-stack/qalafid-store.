@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قلافد | لبيع وشراء الأثاث والسلع المستعملة - صنعاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #0b3d17;
+      --green-main: #145a25;
+      --green-light: #1e7a34;
+      --gold: #c9a227;
+      --gold-soft: #f3e5b3;
+      --cream: #fbf6ec;
+      --surface: #ffffff;
+      --text-main: #1c281f;
+      --text-muted: #5a695e;
+      --border: #e5dcc5;
+      --shadow: 0 12px 30px rgba(11, 61, 23, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 61, 23, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--gold);
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.45rem;
+      line-height: 1.1;
+      color: var(--gold-soft);
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    .btn-gold:hover {
+      background: #dfb73b;
+    }
+
+    .btn-green {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 2px solid var(--green-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 65%, #1d6b30 100%);
+      color: #fff;
+      padding: 72px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(201, 162, 39, 0.2), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(243, 229, 179, 0.35);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      background: rgba(11, 61, 23, 0.55);
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--gold-soft);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-head h3 {
+      font-size: 2rem;
+      color: var(--green-dark);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Filter & Search Bar */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--green-dark);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--green-main);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      background: var(--cream);
+    }
+
+    .search-box input:focus {
+      border-color: var(--green-main);
+      background: #fff;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 38px rgba(11, 61, 23, 0.14);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f3ede0;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--green-dark);
+      color: var(--gold-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--gold);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card-features li {
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-features li::before {
+      content: "✔";
+      color: var(--green-main);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .card-price-row {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--green-main);
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: #8a6d0e;
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Why Qalafid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      padding: 26px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border: 2px solid var(--gold);
+    }
+
+    .feature-box h4 {
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      font-size: 1.12rem;
+    }
+
+    .feature-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Sell With Us CTA */
+    .cta-banner {
+      background: linear-gradient(120deg, var(--green-dark), var(--green-main));
+      color: #fff;
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-banner h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: var(--gold-soft);
+    }
+
+    .cta-banner p {
+      opacity: 0.92;
+      max-width: 580px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 42px 0 24px;
+      margin-top: 40px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .footer-grid h4 {
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
+      opacity: 0.8;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: min(860px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-img {
+      background: #f3ede0;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-content h3 {
+      font-size: 1.5rem;
+      color: var(--green-dark);
+    }
+
+    .modal-list {
+      list-style: none;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .modal-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #f0e8d5;
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-list li::before {
+      content: "✔";
+      color: var(--green-main);
+      font-weight: 900;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #1ebe5d;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(30, 190, 93, 0.4);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .modal {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .modal-img {
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-logo">ق</div>
+        <div class="brand-text">
+          <h1>قلافد</h1>
+          <span>لبيع وشراء الأثاث المستخدم</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#products">المعروضات</a>
+        <a href="#features">لماذا قلافد؟</a>
+        <a href="#sell">اعرض سلعتك</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <a class="btn btn-gold" href="https://wa.me/967770148418?text=مرحباً%20متجر%20قلافد،%20أرغب%20في%20الاستفسار" target="_blank" rel="noopener">
+        واتساب: 770148418
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">حياة جديدة لأثاثك • صنعاء</span>
+        <h2>بيع وشراء الأثاث والسلع المستعملة بأعلى جودة وأفضل سعر</h2>
+        <p>
+          متجر <strong>قلافد</strong> يجمع لك فرصاً مختارة من الأثاث المنزلي، الأجهزة الكهربائية، الإلكترونيات، ومعدات المطاعم والمشاريع المفحوصة والنظيفة في صنعاء.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-gold">تصفح المعروضات الآن</a>
+          <a href="https://wa.me/967770148418?text=مرحباً%20قلافد،%20لدي%20سلعة%20أرغب%20في%20بيعها" target="_blank" rel="noopener" class="btn btn-outline" style="color:#fff; border-color:#f3e5b3;">
+            اعرض أثاثك للبيع
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>+100%</strong>
+            <span>مصداقية ووضوح</span>
+          </div>
+          <div class="stat">
+            <strong>صنعاء</strong>
+            <span>توصيل ومعاينة سهلة</span>
+          </div>
+          <div class="stat">
+            <strong>أسعار لقطة</strong>
+            <span>وفر حتى 70%</span>
+          </div>
+          <div class="stat">
+            <strong>تواصل فوري</strong>
+            <span>عبر الواتساب</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <h3>أحدث السلع المعروضة</h3>
+        <p>اختر القسم أو ابحث عن السلعة التي تناسبك، واضغط لعرض كافة التفاصيل أو الطلب مباشرة.</p>
+      </div>
+
+      <div class="controls">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="furniture">أثاث منزلي</button>
+          <button class="filter-btn" data-filter="appliances">أجهزة منزلية</button>
+          <button class="filter-btn" data-filter="electronics">إلكترونيات</button>
+          <button class="filter-btn" data-filter="business">معدات مشاريع</button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ابحث عن فرن، غرفة نوم، بلايستيشن..." />
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Why Qalafid -->
+  <section id="features" style="background: #f4ecdb;">
+    <div class="container">
+      <div class="section-head">
+        <h3>لماذا تختار متجر قلافد؟</h3>
+        <p>نمنحك تجربة شراء وبيع موثوقة وسلسة في صنعاء</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">✓</div>
+          <h4>سلع نظيفة ومفحوصة</h4>
+          <p>نعرض تفاصيل كل قطعة وحالتها بكل شفافية قبل الشراء أو المعاينة.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">$</div>
+          <h4>أسعار منافسة وتوفير كبير</h4>
+          <p>فرص حقيقية لتوفير مبالغ كبيرة مقارنة بسعر الجديد، سواء للمنازل أو المشاريع.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">⚡</div>
+          <h4>سهولة التواصل والطلب</h4>
+          <p>تواصل مباشرة مع المتجر عبر الواتساب لحجز السلعة أو الاتفاق على المعاينة.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📍</div>
+          <h4>خدمة داخل صنعاء</h4>
+          <p>تغطية شاملة لمختلف مناطق صنعاء لتسهيل عمليات البيع والشراء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sell With Us -->
+  <section id="sell">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h3>عندك أثاث أو أجهزة مستعملة وتريد بيعها؟</h3>
+          <p>أرسل لنا صور السلعة وتفاصيلها والسعر المطلوب عبر الواتساب، وفريق قلافد سيتولى تسويقها وعرضها بشكل احترافي.</p>
+        </div>
+        <a href="https://wa.me/967770148418?text=مرحباً%20قلافد،%20أرغب%20في%20عرض%20سلعة%20مستعملة%20للبيع" target="_blank" rel="noopener" class="btn btn-gold">
+          أرسل صور سلعتك الآن
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>متجر قلافد</h4>
+          <p style="opacity:0.88; font-size:0.94rem;">
+            منصتك الموثوقة لبيع وشراء الأثاث والأجهزة المستخدمة في صنعاء. حياة جديدة لأثاثك.
+          </p>
+        </div>
+
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#products">المعروضات</a></li>
+            <li><a href="#features">لماذا قلافد؟</a></li>
+            <li><a href="#sell">اعرض سلعتك</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/967770148418" target="_blank" rel="noopener">واتساب / اتصال: 770148418</a></li>
+            <li><a href="https://facebook.com/Qalafid" target="_blank" rel="noopener">فيسبوك: facebook.com/Qalafid</a></li>
+            <li><a href="https://youtube.com/@qalafid" target="_blank" rel="noopener">يوتيوب: youtube.com/@qalafid</a></li>
+            <li>الموقع: صنعاء، اليمن</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 متجر قلافد لبيع وشراء الأثاث المستخدم — جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <span id="modalCategory" style="color:var(--green-main); font-weight:700; font-size:0.9rem;"></span>
+        <h3 id="modalTitle"></h3>
+        <div id="modalPrice" class="price"></div>
+        <div id="modalNote" style="color:#8a6d0e; font-size:0.9rem; font-weight:700;"></div>
+        <ul class="modal-list" id="modalFeatures"></ul>
+        <a id="modalWaBtn" class="btn btn-green" target="_blank" rel="noopener" style="margin-top:auto;">
+          اطلب الآن عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/967770148418?text=مرحباً%20متجر%20قلافد" target="_blank" rel="noopener">
+    تواصل واتساب
+  </a>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        title: "فرن غاز 5 عيون للبيع",
+        category: "appliances",
+        categoryLabel: "أجهزة منزلية",
+        price: "70,000 ريال",
+        note: "صناعة مصرية",
+        image: "1798579774686.jpg",
+        location: "صنعاء",
+        features: [
+          "صناعة مصرية",
+          "5 عيون بأحجام مختلفة",
+          "فرن وشواية",
+          "الموقع: صنعاء"
+        ]
+      },
+      {
+        id: 2,
+        title: "محتويات مطعم كاملة (فرصة استثمارية)",
+        category: "business",
+        categoryLabel: "معدات مشاريع",
+        price: "2,500,000 ريال",
+        note: "لأصحاب المطاعم والمشاريع",
+        image: "1798579779310.jpg",
+        location: "صنعاء",
+        features: [
+          "شواية دجاج",
+          "ماكينة بروست",
+          "شواية شاورما",
+          "جريل مع قلايتين شيبس استيل",
+          "حلة رز كبيرة",
+          "شولة كنافة",
+          "فرامات حمص (عدد 2)",
+          "ثلاجة بيبسي",
+          "مولد كهرباء 8 كيلو + مولد كهرباء 3 كيلو",
+          "شاشة 55 بوصة",
+          "الموقع: صنعاء"
+        ]
+      },
+      {
+        id: 3,
+        title: "بلايستيشن 3 سوبر سلايم للبيع",
+        category: "electronics",
+        categoryLabel: "إلكترونيات",
+        price: "80,000 ريال",
+        note: "هدية 8 سيديهات وكالة",
+        image: "1798579732152.jpg",
+        location: "صنعاء",
+        features: [
+          "مستخدم نظيف جداً",
+          "الذاكرة: 512",
+          "مهكر جاهز",
+          "يد تحكم واحدة وكالة",
+          "هدية: 8 سيديهات وكالة",
+          "الموقع: صنعاء"
+        ]
+      },
+      {
+        id: 4,
+        title: "غرفة نوم كينج سايز للبيع",
+        category: "furniture",
+        categoryLabel: "أثاث منزلي",
+        price: "550 دولار",
+        note: "سعر الشراء 2,000$ — وفر 1,450$",
+        image: "1798579723485.jpg",
+        location: "صنعاء",
+        features: [
+          "خشب MDF",
+          "نظيفة جداً",
+          "سرير مع الفرش (200 × 200 سم)",
+          "دولاب + تسريحة",
+          "2 كمدينو + كمدينو كبير",
+          "الموقع: صنعاء"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    const modal = document.getElementById("productModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalNote = document.getElementById("modalNote");
+    const modalFeatures = document.getElementById("modalFeatures");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+
+    let activeFilter = "all";
+
+    function renderProducts() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeFilter === "all" || p.category === activeFilter;
+        const matchText =
+          p.title.toLowerCase().includes(term) ||
+          p.features.some(f => f.toLowerCase().includes(term));
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:32px;">لا توجد نتائج مطابقة لبحثك حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const waMsg = encodeURIComponent(`مرحباً متجر قلافد، أرغب في الاستفسار عن: ${p.title} (${p.price})`);
+        return `
+          <article class="product-card">
+            <div class="card-img-wrap">
+              <span class="tag">${p.categoryLabel}</span>
+              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h4 class="card-title">${p.title}</h4>
+              <ul class="card-features">
+                ${p.features.slice(0, 3).map(f => `<li>${f}</li>`).join("")}
+              </ul>
+              <div class="card-price-row">
+                <span class="price">${p.price}</span>
+                <span class="price-note">${p.location}</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline" onclick="openModal(${p.id})">التفاصيل</button>
+                <a class="btn btn-green" href="https://wa.me/967770148418?text=${waMsg}" target="_blank" rel="noopener">اطلب الآن</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      modalImg.src = p.image;
+      modalImg.alt = p.title;
+      modalCategory.textContent = p.categoryLabel;
+      modalTitle.textContent = p.title;
+      modalPrice.textContent = p.price;
+      modalNote.textContent = p.note || "";
+      modalFeatures.innerHTML = p.features.map(f => `<li>${f}</li>`).join("");
+      const waMsg = encodeURIComponent(`مرحباً متجر قلافد، أرغب في شراء / معاينة: ${p.title} بسعر ${p.price}`);
+      modalWaBtn.href = `https://wa.me/967770148418?text=${waMsg}`;
+      modal.classList.add("open");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
